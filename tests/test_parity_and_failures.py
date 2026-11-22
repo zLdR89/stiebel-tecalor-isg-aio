@@ -59,7 +59,7 @@ def test_version_gate_function():
 def test_manifest_and_hacs():
     m = json.loads((ROOT / "custom_components/stiebel_isg_aio/manifest.json").read_text())
     assert m["domain"] == "stiebel_isg_aio" and m["integration_type"] == "device" and m["iot_class"] == "local_polling"
-    assert m["requirements"] == ["pystiebeleltron>=0.8.0,<0.9.0"]
+    assert m["requirements"] == ["pystiebeleltron>=0.8.0,<0.12.0"]
     assert "mqtt" not in json.dumps(m).lower()
     assert (ROOT / "hacs.json").exists()
 
