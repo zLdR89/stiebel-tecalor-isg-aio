@@ -1,0 +1,599 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tecalor / Stiebel Eltron ISG",
+        "description": "Modbus is required. The WebUI host is optional: without it only Modbus entities are created (still exactly one device).",
+        "data": {
+          "host": "Modbus host / IP",
+          "port": "Modbus port",
+          "modbus_scan_interval": "Modbus interval (s)",
+          "webui_host": "WebUI host (optional)",
+          "webui_scan_interval": "WebUI interval (s)",
+          "webui_write_autolock_minutes": "Auto re-lock after minutes (0 = off)"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the ISG (Modbus TCP).",
+          "port": "Modbus TCP port, usually 502.",
+          "modbus_scan_interval": "How often Modbus values are polled.",
+          "webui_host": "IP/hostname of the ISG web interface (Servicewelt). Leave empty to use Modbus only.",
+          "webui_scan_interval": "How often the web interface parameters are read.",
+          "webui_write_autolock_minutes": "Write protection locks itself again after this time. 0 = stay unlocked until locked manually."
+        }
+      },
+      "discovery_confirm": {
+        "title": "ISG found",
+        "description": "Set up the Tecalor/Stiebel ISG at {host} via Modbus?"
+      },
+      "reconfigure": {
+        "title": "Change connection",
+        "description": "Change the address of the ISG, e.g. after an IP change. Entities and history are kept.",
+        "data": {
+          "host": "Modbus host / IP",
+          "port": "Modbus port",
+          "webui_host": "WebUI host (optional)"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the ISG (Modbus TCP).",
+          "port": "Modbus TCP port, usually 502.",
+          "webui_host": "IP/hostname of the ISG web interface (Servicewelt). Leave empty to use Modbus only."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Modbus connection failed",
+      "unsupported_controller": "Controller model not supported (LWZ family only)",
+      "link_conflict": "Conflict with an existing Modbus connection",
+      "webui_cannot_connect": "WebUI not reachable",
+      "webui_no_version": "No ISG web version found on the WebUI page",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This ISG is already configured",
+      "cannot_connect": "Modbus connection failed",
+      "unsupported_controller": "Controller model not supported",
+      "link_conflict": "Conflict with an existing Modbus connection",
+      "unknown": "Unexpected error",
+      "reconfigure_successful": "Connection updated"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ISG options",
+        "data": {
+          "modbus_scan_interval": "Modbus interval (s)",
+          "webui_host": "WebUI host (optional)",
+          "webui_scan_interval": "WebUI interval (s)",
+          "webui_write_autolock_minutes": "Auto re-lock after minutes (0 = off)"
+        },
+        "data_description": {
+          "modbus_scan_interval": "How often Modbus values are polled.",
+          "webui_host": "IP/hostname of the ISG web interface (Servicewelt). Leave empty to use Modbus only.",
+          "webui_scan_interval": "How often the web interface parameters are read.",
+          "webui_write_autolock_minutes": "Write protection locks itself again after this time. 0 = stay unlocked until locked manually."
+        }
+      }
+    },
+    "error": {
+      "webui_cannot_connect": "WebUI not reachable",
+      "webui_no_version": "No ISG web version found on the WebUI page"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "isg_web_version": {
+        "name": "ISG web version"
+      },
+      "actual_room_t_hc1": {
+        "name": "Room temperature HC1"
+      },
+      "set_room_temperature_hc1": {
+        "name": "Room setpoint HC1"
+      },
+      "outside_temperature": {
+        "name": "Outside temperature"
+      },
+      "actual_value_hc1": {
+        "name": "Actual value HC1"
+      },
+      "set_value_hc1": {
+        "name": "Setpoint HC1"
+      },
+      "flow_temperature": {
+        "name": "Flow temperature"
+      },
+      "return_temperature": {
+        "name": "Return temperature"
+      },
+      "actual_dhw_t": {
+        "name": "DHW actual temperature"
+      },
+      "dhw_set_temperature": {
+        "name": "DHW setpoint temperature"
+      },
+      "hot_gas_temperature": {
+        "name": "Hot gas temperature"
+      },
+      "pressure_htg_circ": {
+        "name": "Heating circuit pressure"
+      },
+      "high_pressure": {
+        "name": "High pressure"
+      },
+      "low_pressure": {
+        "name": "Low pressure"
+      },
+      "flow_rate": {
+        "name": "Flow rate"
+      },
+      "compressor_speed": {
+        "name": "Compressor speed"
+      },
+      "compressor_starts": {
+        "name": "Compressor starts"
+      },
+      "operating_status": {
+        "name": "Operating status"
+      },
+      "heat_meter_htg_day_and_total": {
+        "name": "Heat quantity heating"
+      },
+      "heat_meter_dhw_day_and_total": {
+        "name": "Heat quantity DHW"
+      },
+      "pwr_con_htg_day_and_total": {
+        "name": "Power consumption heating"
+      },
+      "pwr_con_dhw_day_and_total": {
+        "name": "Power consumption DHW"
+      },
+      "compressor_heating": {
+        "name": "Compressor heating runtime"
+      },
+      "compressor_dhw": {
+        "name": "Compressor DHW runtime"
+      },
+      "elec_booster_heating": {
+        "name": "Electric booster heating runtime"
+      },
+      "elec_booster_dhw": {
+        "name": "Electric booster DHW runtime"
+      },
+      "hk1_steigung": {
+        "name": "HC1 heating curve slope (WebUI)"
+      },
+      "hk1_fusspunkt": {
+        "name": "HC1 heating curve base point (WebUI)"
+      },
+      "hk1_raumeinfluss": {
+        "name": "HC1 room influence (WebUI)"
+      },
+      "hk1_anteil_vorlauf": {
+        "name": "HC1 flow share (WebUI)"
+      },
+      "hk1_hktemp_soll_max": {
+        "name": "HC1 max. circuit setpoint (WebUI)"
+      },
+      "hk1_hktemp_soll_min": {
+        "name": "HC1 min. circuit setpoint (WebUI)"
+      },
+      "integralanteil_heizen": {
+        "name": "Heating integral component (WebUI)"
+      },
+      "max_stufen_heizung": {
+        "name": "Max. heating stages (WebUI)"
+      },
+      "max_vorlauftemp_heizen": {
+        "name": "Max. flow temperature heating (WebUI)"
+      },
+      "sommerbetrieb": {
+        "name": "Summer mode threshold (WebUI)"
+      },
+      "hysterese_sommer_winter": {
+        "name": "Summer/winter hysteresis (WebUI)"
+      },
+      "daempfung_aussentemp": {
+        "name": "Outside temperature damping (WebUI)"
+      },
+      "bivalenz_heizung": {
+        "name": "Bivalence point heating (WebUI)"
+      },
+      "zeitsperre_ne_heizen": {
+        "name": "Booster lockout time heating (WebUI)"
+      },
+      "korrektur_at": {
+        "name": "Outside temperature correction (WebUI)"
+      },
+      "maskierzeit_temp_messung": {
+        "name": "Temperature measurement masking time (WebUI)"
+      },
+      "hysterese_1": {
+        "name": "Hysteresis 1 (WebUI)"
+      },
+      "hysterese_2": {
+        "name": "Hysteresis 2 (WebUI)"
+      },
+      "hysterese_3": {
+        "name": "Hysteresis 3 (WebUI)"
+      },
+      "hysterese_4": {
+        "name": "Hysteresis 4 (WebUI)"
+      },
+      "hysterese_5": {
+        "name": "Hysteresis 5 (WebUI)"
+      },
+      "asymetrie_der_hysteresen": {
+        "name": "Hysteresis asymmetry (WebUI)"
+      },
+      "verdichter_taktung": {
+        "name": "Compressor cycling (WebUI)"
+      },
+      "drehzahl_fortlueftung": {
+        "name": "Exhaust fan speed (WebUI)"
+      },
+      "pumpenzyklen_min": {
+        "name": "Pump cycles min. (WebUI)"
+      },
+      "pumpenzyklen_max": {
+        "name": "Pump cycles max. (WebUI)"
+      },
+      "pumpenzyklen_at_min": {
+        "name": "Pump cycles outside temp min. (WebUI)"
+      },
+      "pumpenzyklen_at_max": {
+        "name": "Pump cycles outside temp max. (WebUI)"
+      },
+      "pumpendrehzahl_ww": {
+        "name": "Pump speed DHW (WebUI)"
+      },
+      "pumpendrehzahl_heizen": {
+        "name": "Pump speed heating (WebUI)"
+      },
+      "nachlauf_mischerpumpe": {
+        "name": "Mixer pump run-on (WebUI)"
+      },
+      "ww_hysterese": {
+        "name": "DHW hysteresis (WebUI)"
+      },
+      "ww_zeitsperre_ne": {
+        "name": "DHW booster lockout time (WebUI)"
+      },
+      "ww_temp_freigabe_ne": {
+        "name": "DHW booster release temperature (WebUI)"
+      },
+      "ww_intervall_antilegionellen": {
+        "name": "DHW anti-legionella interval (WebUI)"
+      },
+      "ww_max_dauer_erzeugung": {
+        "name": "DHW max. heating duration (WebUI)"
+      },
+      "ww_antilegionellentemperatur": {
+        "name": "DHW anti-legionella temperature (WebUI)"
+      },
+      "ww_ne_stufe": {
+        "name": "DHW booster stage (WebUI)"
+      },
+      "ww_max_vorlauftemp": {
+        "name": "DHW max. flow temperature (WebUI)"
+      },
+      "actual_room_t_hc2": {
+        "name": "Room temperature HC2"
+      },
+      "set_room_temperature_hc2": {
+        "name": "Room setpoint HC2"
+      },
+      "actual_value_hc2": {
+        "name": "Actual value HC2"
+      },
+      "set_value_hc2": {
+        "name": "Setpoint HC2"
+      },
+      "dew_point_temp_hc1": {
+        "name": "Dew point HC1"
+      },
+      "dew_point_temp_hc2": {
+        "name": "Dew point HC2"
+      },
+      "relative_humidity_hc1": {
+        "name": "Humidity HC1"
+      },
+      "relative_humidity_hc2": {
+        "name": "Humidity HC2"
+      },
+      "ventilation_air_actual_fan_speed": {
+        "name": "Supply air actual fan speed"
+      },
+      "ventilation_air_set_flow_rate": {
+        "name": "Supply air target flow rate"
+      },
+      "extract_air_actual_fan_speed": {
+        "name": "Extract air actual fan speed"
+      },
+      "extract_air_set_flow_rate": {
+        "name": "Extract air target flow rate"
+      },
+      "extract_air_humidity": {
+        "name": "Extract air humidity"
+      },
+      "extract_air_temp": {
+        "name": "Extract air temperature"
+      },
+      "extract_air_dew_point": {
+        "name": "Extract air dew point"
+      },
+      "sg_ready_operating_state": {
+        "name": "SG Ready state"
+      },
+      "heat_meter_htg_ttl": {
+        "name": "Heat quantity heating total"
+      },
+      "heat_meter_dhw_ttl": {
+        "name": "Heat quantity DHW total"
+      },
+      "pwr_con_htg_ttl": {
+        "name": "Power consumption heating total"
+      },
+      "pwr_con_dhw_ttl": {
+        "name": "Power consumption DHW total"
+      },
+      "heat_m_boost_htg_ttl": {
+        "name": "Heat quantity booster heating total"
+      },
+      "heat_m_boost_dhw_ttl": {
+        "name": "Heat quantity booster DHW total"
+      },
+      "heat_m_recovery_day_and_total": {
+        "name": "Heat quantity recovery"
+      },
+      "heat_m_recovery_ttl": {
+        "name": "Heat quantity recovery total"
+      },
+      "heat_meter_htg_day": {
+        "name": "Heat quantity heating today"
+      },
+      "heat_meter_dhw_day": {
+        "name": "Heat quantity DHW today"
+      },
+      "pwr_con_htg_day": {
+        "name": "Power consumption heating today"
+      },
+      "pwr_con_dhw_day": {
+        "name": "Power consumption DHW today"
+      },
+      "heat_m_recovery_day": {
+        "name": "Heat quantity recovery today"
+      }
+    },
+    "number": {
+      "gradient_hk1": {
+        "name": "Heating curve slope HC1"
+      },
+      "low_end_hk1": {
+        "name": "Heating curve base point HC1"
+      },
+      "integralanteil_heizen_number": {
+        "name": "Heating integral component"
+      },
+      "hysterese_1_number": {
+        "name": "Hysteresis 1"
+      },
+      "hysterese_2_number": {
+        "name": "Hysteresis 2"
+      },
+      "hysterese_3_number": {
+        "name": "Hysteresis 3"
+      },
+      "hysterese_4_number": {
+        "name": "Hysteresis 4"
+      },
+      "hysterese_5_number": {
+        "name": "Hysteresis 5"
+      },
+      "asymetrie_der_hysteresen_number": {
+        "name": "Hysteresis asymmetry"
+      },
+      "verdichter_taktung_number": {
+        "name": "Compressor cycling"
+      },
+      "gradient_hk2": {
+        "name": "Heating curve slope HC2"
+      },
+      "low_end_hk2": {
+        "name": "Heating curve base point HC2"
+      },
+      "room_temperature_day_hk1": {
+        "name": "Room setpoint day HC1"
+      },
+      "room_temperature_night_hk1": {
+        "name": "Room setpoint night HC1"
+      },
+      "room_temperature_day_hk2": {
+        "name": "Room setpoint day HC2"
+      },
+      "room_temperature_night_hk2": {
+        "name": "Room setpoint night HC2"
+      },
+      "dhw_set_day": {
+        "name": "DHW setpoint day"
+      },
+      "dhw_set_night": {
+        "name": "DHW setpoint night"
+      },
+      "dhw_set_manual": {
+        "name": "DHW setpoint manual"
+      },
+      "manual_hc_set_hk1": {
+        "name": "Manual heating circuit setpoint HC1"
+      },
+      "manual_hc_set_hk2": {
+        "name": "Manual heating circuit setpoint HC2"
+      },
+      "day_stage": {
+        "name": "Fan level day"
+      },
+      "night_stage": {
+        "name": "Fan level night"
+      },
+      "party_stage": {
+        "name": "Fan level party"
+      },
+      "manual_stage": {
+        "name": "Fan level manual"
+      }
+    },
+    "binary_sensor": {
+      "fault_status": {
+        "name": "Fault"
+      },
+      "defrost_initiated": {
+        "name": "Defrost active"
+      },
+      "heating_active": {
+        "name": "Heating"
+      },
+      "cooling_active": {
+        "name": "Cooling"
+      },
+      "switching_program_enabled": {
+        "name": "Switching program active"
+      },
+      "compressor_on": {
+        "name": "Compressor"
+      },
+      "heating_water_active": {
+        "name": "DHW mode"
+      },
+      "electric_reheating": {
+        "name": "Electric reheating"
+      },
+      "service": {
+        "name": "Service"
+      },
+      "power_off": {
+        "name": "Utility lockout"
+      },
+      "filter": {
+        "name": "Filter"
+      },
+      "ventilation": {
+        "name": "Ventilation"
+      },
+      "pump_hk1": {
+        "name": "Pump HC1"
+      },
+      "evaporator_defrost": {
+        "name": "Evaporator defrost"
+      },
+      "filter_extract_air": {
+        "name": "Extract air filter"
+      },
+      "filter_ventilation_air": {
+        "name": "Supply air filter"
+      },
+      "heat_up_program": {
+        "name": "Heat-up program"
+      },
+      "summer_mode": {
+        "name": "Summer mode"
+      }
+    },
+    "climate": {
+      "heating_circuit_1": {
+        "name": "Heating circuit 1"
+      },
+      "heating_circuit_2": {
+        "name": "Heating circuit 2"
+      }
+    },
+    "lock": {
+      "schreibschutz": {
+        "name": "Write protection"
+      }
+    },
+    "switch": {
+      "switch_sg_ready_on_and_off": {
+        "name": "SG Ready active"
+      },
+      "sg_ready_input_1": {
+        "name": "SG Ready input 1"
+      },
+      "sg_ready_input_2": {
+        "name": "SG Ready input 2"
+      }
+    },
+    "select": {
+      "operating_mode": {
+        "name": "Operating mode",
+        "state": {
+          "emergency": "Emergency",
+          "ready": "Standby",
+          "comfort": "Day mode",
+          "eco": "Setback mode",
+          "water_heating": "DHW",
+          "automatic": "Automatic",
+          "manual": "Manual"
+        }
+      }
+    }
+  },
+  "issues": {
+    "isg_web_version_not_tested": {
+      "title": "ISG web version not tested",
+      "description": "The detected ISG web version {version} is not on the tested list. WebUI writes are hard-blocked; reading continues and entities with a missing val-ID become unavailable. Re-verify the val-ID map and extend the allowlist."
+    }
+  },
+  "exceptions": {
+    "write_locked": {
+      "message": "Write protection active — unlock it first"
+    },
+    "not_writable": {
+      "message": "{entity} is not writable"
+    },
+    "invalid_value": {
+      "message": "Invalid value {value}"
+    },
+    "out_of_range": {
+      "message": "{value} is outside the allowed range [{min}, {max}] for {entity}"
+    },
+    "invalid_step": {
+      "message": "{value} is not a multiple of {step} (starting at {min}) for {entity}"
+    },
+    "webui_unavailable": {
+      "message": "WebUI not available — writing not possible"
+    },
+    "version_not_tested": {
+      "message": "ISG web version {version} is not tested — writing disabled"
+    },
+    "write_failed": {
+      "message": "Write failed: {error}"
+    },
+    "write_target_unsupported": {
+      "message": "Write target {target} is not supported"
+    },
+    "invalid_modbus_value": {
+      "message": "Invalid value {value} for {field}: {error}"
+    },
+    "modbus_write_failed": {
+      "message": "Writing {field} failed"
+    },
+    "no_target_temperature": {
+      "message": "No target temperature given"
+    },
+    "hvac_mode_unsupported": {
+      "message": "HVAC mode {mode} is not supported"
+    },
+    "unknown_operating_mode": {
+      "message": "Unknown operating mode {option}"
+    },
+    "unknown_controller": {
+      "message": "Unknown controller model {model_id}"
+    },
+    "unsupported_controller": {
+      "message": "Controller model {model} is not supported (LWZ family only)"
+    },
+    "modbus_unreachable": {
+      "message": "Modbus {host}:{port} not reachable: {error}"
+    }
+  }
+}

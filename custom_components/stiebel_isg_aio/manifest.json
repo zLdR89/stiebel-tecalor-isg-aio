@@ -1,0 +1,15 @@
+{
+  "domain": "stiebel_isg_aio",
+  "name": "Stiebel Eltron / Tecalor ISG (All-in-One)",
+  "codeowners": ["@zLdR89"],
+  "config_flow": true,
+  "dependencies": ["modbus"],
+  "dhcp": [{ "hostname": "servicewelt*" }],
+  "documentation": "https://github.com/zLdR89/stiebel-tecalor-isg-aio",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/zLdR89/stiebel-tecalor-isg-aio/issues",
+  "loggers": ["modbus_connection", "pystiebeleltron", "tmodbus"],
+  "requirements": ["pystiebeleltron>=0.8.0,<0.9.0"],
+  "version": "0.1.0"
+}
