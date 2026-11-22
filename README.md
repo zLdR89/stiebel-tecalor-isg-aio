@@ -6,7 +6,7 @@ A single Home Assistant custom integration (`stiebel_isg_aio`) that combines two
 the ISG (Internet Service Gateway) under **one Home Assistant device**:
 
 1. **Modbus TCP (port 502)** via [`pystiebeleltron`](https://pypi.org/project/pystiebeleltron/)
-   (`>=0.8.0,<0.9.0`): operating data and the officially writable control values.
+   (`>=0.8.0,<0.12.0`): operating data and the officially writable control values.
 2. **ISG web UI scrape (`/?s=…` + `save.php`)**: the installer/service parameters that are not
    available over Modbus. Reading always works, **writing only behind a lock and a version gate**.
 
@@ -171,7 +171,7 @@ Eine einzige Home-Assistant-Custom-Integration (`stiebel_isg_aio`), die zwei Dat
 (Internet Service Gateway) unter **einem HA-Gerät** zusammenführt:
 
 1. **Modbus TCP (Port 502)** über [`pystiebeleltron`](https://pypi.org/project/pystiebeleltron/)
-   (`>=0.8.0,<0.9.0`): Betriebsdaten und die offiziell schreibbaren Regelwerte.
+   (`>=0.8.0,<0.12.0`): Betriebsdaten und die offiziell schreibbaren Regelwerte.
 2. **ISG-WebUI-Scrape (`/?s=…` + `save.php`)**: die Fachmann-/Service-Parameter, die über Modbus
    nicht verfügbar sind. Lesen immer, **Schreiben nur hinter Lock und Versions-Gate**.
 
