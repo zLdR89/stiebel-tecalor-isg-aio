@@ -1,0 +1,9 @@
+# Python 3.14 erforderlich (pytest-homeassistant-custom-component 0.13.375 pinnt homeassistant==2026.10.4)
+pytest
+pytest-homeassistant-custom-component==0.13.375
+pystiebeleltron>=0.8.0,<0.9.0
+# Muessen zu homeassistant/components/modbus/manifest.json passen
+pymodbus==3.13.1
+modbus-connection[tmodbus]==4.12.4
+tmodbus==0.6.2
+aiohttp
