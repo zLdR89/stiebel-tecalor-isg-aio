@@ -15,9 +15,13 @@ WebUI-Scraping bleibt (Custom-Integration, kein Core-Ziel). Release v0.2.0 nach 
 - [x] `quality_scale.yaml` (exempt: Actions, Reauth, Trigger/Conditions)
 
 ## Gold
-- [ ] `icons.json` statt `_attr_icon` (WebUI-Parameter übernehmen)
-- [ ] README: Datenaktualisierung, Fehlersuche, Beispiele, Anwendungsfälle
-- [ ] `quality_scale.yaml` Gold-Regeln (exempt: dynamic-devices, stale-devices)
+- [x] `icons.json` statt `_attr_icon` (WebUI-Parameter übernehmen)
+- [x] README: Datenaktualisierung, Fehlersuche, Beispiele, Anwendungsfälle
+- [x] `quality_scale.yaml` Gold-Regeln (exempt: dynamic-devices, stale-devices)
+
+## Release
+- [ ] Push + CI (hassfest/HACS) grün
+- [ ] manifest 0.2.0, Tag `v0.2.0` (nach Freigabe)
 
 ## Platinum (optional, später)
 - [ ] mypy strict in CI

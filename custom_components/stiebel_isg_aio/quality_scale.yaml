@@ -1,5 +1,5 @@
 # Selbsteinschätzung nach https://contributors.home-assistant.io/core/quality-scale/rules/
-# Custom-Integration: nicht von HA geprüft. Ziel: Bronze, Silver, Gold.
+# Custom-Integration: nicht von HA geprüft. Stand: Bronze, Silver, Gold erfüllt.
 rules:
   # Bronze
   action-setup:
@@ -50,13 +50,13 @@ rules:
   diagnostics: done
   discovery: done
   discovery-update-info: done
-  docs-data-update: todo
-  docs-examples: todo
+  docs-data-update: done
+  docs-examples: done
   docs-known-limitations: done
   docs-supported-devices: done
   docs-supported-functions: done
-  docs-troubleshooting: todo
-  docs-use-cases: todo
+  docs-troubleshooting: done
+  docs-use-cases: done
   dynamic-devices:
     status: exempt
     comment: One config entry is exactly one ISG device; no sub-devices appear later.
@@ -65,7 +65,7 @@ rules:
   entity-disabled-by-default: done
   entity-translations: done
   exception-translations: done
-  icon-translations: todo
+  icon-translations: done
   reconfiguration-flow: done
   repair-issues: done
   stale-devices:

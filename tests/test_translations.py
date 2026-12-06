@@ -32,3 +32,19 @@ def test_all_exception_keys_translated():
     assert used, "keine isg_error-Aufrufe gefunden"
     for lang in ("en", "de"):
         assert used <= set(_load(lang)["exceptions"]), lang
+
+
+def test_icons_json_covers_webui_params():
+    """icon-translations: icons.json muss jede WebUI-Entity abdecken (Quelle: WEBUI_PARAMS)."""
+    import json
+    import pathlib
+
+    from custom_components.stiebel_isg_aio.webui_params import PARAMS
+
+    icons = json.loads(
+        (pathlib.Path(__file__).resolve().parents[1] / "custom_components/stiebel_isg_aio/icons.json").read_text()
+    )["entity"]
+    for p in PARAMS:
+        assert icons["sensor"][p.object_id]["default"] == p.icon
+        if p.writable:
+            assert icons["number"][f"{p.object_id}_number"]["default"] == p.icon

@@ -85,6 +85,16 @@ address and a changed IP address is picked up automatically.
 
 For bug reports: *device page → ⋮ → Download diagnostics* (host addresses are redacted).
 
+## How data is updated
+
+- **Modbus** is polled every *Modbus interval* (default 30 s). One poll reads all registers via
+  `pystiebeleltron`; all Modbus entities update together.
+- **Web UI** is polled every *WebUI interval* (default 600 s). Each poll fetches every parameter page
+  once. Installer parameters rarely change, so a long interval keeps load on the ISG low.
+- After a write the matching coordinator refreshes at once, so the new value shows without waiting.
+- If the ISG cannot be reached, the affected entities become `unavailable`; the log notes the lost
+  connection once and once again when it is back.
+
 ## Writing safely
 
 ### Lock
@@ -112,6 +122,57 @@ a repair issue is shown. The web UI value IDs can change with ISG firmware, henc
 Every write attempt, successful **and** rejected, fires the event `stiebel_isg_aio_write` with
 `entity`, `old`, `new`, `user`, `result` (`ok` / `rejected` / `error`), `source`
 (`modbus` / `webui`) and `reason`. You can use it for logging or notifications.
+
+## Use cases
+
+- **One dashboard for the heat pump**: operating data (Modbus) and installer parameters (web UI)
+  on one device, with long-term statistics from the recorder.
+- **PV surplus / SG Ready**: switch SG Ready from an automation when there is solar surplus.
+- **Tuning short cycling**: watch compressor and hysteresis parameters over weeks, then change
+  them carefully from Home Assistant instead of the ISG web page.
+- **Audit**: get notified about every write attempt, including rejected ones.
+
+## Automation examples
+
+Entity IDs below are examples; take the real ones from the device page.
+
+Notify on every write attempt:
+
+```yaml
+automation:
+  - alias: "ISG: write attempt"
+    triggers:
+      - trigger: event
+        event_type: stiebel_isg_aio_write
+    actions:
+      - action: notify.notify
+        data:
+          message: >-
+            {{ trigger.event.data.entity }}: {{ trigger.event.data.old }} → {{ trigger.event.data.new }}
+            ({{ trigger.event.data.result }}, {{ trigger.event.data.source }})
+```
+
+SG Ready on PV surplus (unlock, switch, lock again):
+
+```yaml
+automation:
+  - alias: "ISG: SG Ready on PV surplus"
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.grid_export_power
+        above: 2000
+        for: "00:10:00"
+    actions:
+      - action: lock.unlock
+        target:
+          entity_id: lock.stiebel_isg_aio_schreibschutz
+      - action: switch.turn_on
+        target:
+          entity_id: switch.tecalor_isg_sg_ready_active
+      - action: lock.lock
+        target:
+          entity_id: lock.stiebel_isg_aio_schreibschutz
+```
 
 ## Removal
 
@@ -151,6 +212,22 @@ the config entry plus the Modbus field name or web UI value ID.
 - The Climate entities have no preset modes; use the operating mode select.
 - Not live-tested: Climate `set_hvac_mode`, the SG Ready switch, fan stages 0 and 2.
 - Web UI scraping depends on the ISG firmware. Only v12.2.2 was verified.
+
+## Troubleshooting
+
+| Symptom | Cause / fix |
+|---|---|
+| Setup: *Modbus connection failed* | Check host and port 502 and that Modbus TCP is enabled on the ISG. |
+| Setup: *Conflict with an existing Modbus connection* | Home Assistant's `modbus` integration already holds a connection to this host with different settings (e.g. a `modbus:` YAML hub). Remove or align it. |
+| Setup: *Controller model not supported* | Only the LWZ family (`LWZ`, `LWZ_x04_SOL`) is supported. WPM units are not. |
+| Setup: *WebUI not reachable* / *No ISG web version found* | Open `http://<isg>/` in a browser. Leave the WebUI host empty to run with Modbus only. |
+| Entry shows *retrying setup* | The ISG was offline at start. It retries on its own. |
+| Many entities `unavailable` | The ISG returns no value for these registers on your unit (see *Known limitations*). |
+| Write fails with *Write protection active* | Unlock `lock.stiebel_isg_aio_schreibschutz` first. |
+| Repair issue *ISG web version not tested* | Your firmware is newer than v12.2.2. Web UI writing stays blocked; reading and Modbus writing continue. Please open an issue with diagnostics. |
+
+For an issue, attach *diagnostics* (device page → ⋮) and a debug log (*integration page → ⋮ →
+Enable debug logging*).
 
 ## Tests
 
@@ -259,6 +336,16 @@ gebunden und eine geänderte IP automatisch übernommen.
 
 Für Fehlerberichte: *Geräteseite → ⋮ → Diagnose herunterladen* (Host-Adressen sind geschwärzt).
 
+## Datenaktualisierung
+
+- **Modbus** wird alle *Modbus-Intervall* abgefragt (Standard 30 s). Ein Durchlauf liest alle
+  Register über `pystiebeleltron`; alle Modbus-Entities aktualisieren sich gemeinsam.
+- **WebUI** wird alle *WebUI-Intervall* abgefragt (Standard 600 s). Jede Parameterseite wird pro
+  Durchlauf einmal geladen. Fachmann-Parameter ändern sich selten; das lange Intervall schont das ISG.
+- Nach einem Schreibvorgang aktualisiert sich der passende Coordinator sofort.
+- Ist das ISG nicht erreichbar, werden die betroffenen Entities `unavailable`; das Log meldet den
+  Verbindungsverlust einmal und die Wiederherstellung einmal.
+
 ## Sicher schreiben
 
 ### Lock
@@ -287,6 +374,57 @@ ein Repairs-Eintrag. Die WebUI-Value-IDs können sich mit der ISG-Firmware ände
 Jeder Schreibversuch, erfolgreich **und** abgelehnt, feuert das Event `stiebel_isg_aio_write` mit
 `entity`, `old`, `new`, `user`, `result` (`ok` / `rejected` / `error`), `source`
 (`modbus` / `webui`) und `reason`. Nutzbar für Protokoll oder Benachrichtigungen.
+
+## Anwendungsfälle
+
+- **Ein Dashboard für die Wärmepumpe**: Betriebsdaten (Modbus) und Fachmann-Parameter (WebUI) an
+  einem Gerät, mit Langzeitstatistik aus dem Recorder.
+- **PV-Überschuss / SG Ready**: SG Ready per Automation bei Solarüberschuss schalten.
+- **Takten optimieren**: Verdichter- und Hysterese-Parameter über Wochen beobachten und dann
+  vorsichtig aus HA statt über die ISG-Webseite ändern.
+- **Audit**: bei jedem Schreibversuch benachrichtigen, auch bei abgelehnten.
+
+## Automations-Beispiele
+
+Die Entity-IDs sind Beispiele; die echten stehen auf der Geräteseite.
+
+Benachrichtigung bei jedem Schreibversuch:
+
+```yaml
+automation:
+  - alias: "ISG: Schreibversuch"
+    triggers:
+      - trigger: event
+        event_type: stiebel_isg_aio_write
+    actions:
+      - action: notify.notify
+        data:
+          message: >-
+            {{ trigger.event.data.entity }}: {{ trigger.event.data.old }} → {{ trigger.event.data.new }}
+            ({{ trigger.event.data.result }}, {{ trigger.event.data.source }})
+```
+
+SG Ready bei PV-Überschuss (entsperren, schalten, wieder sperren):
+
+```yaml
+automation:
+  - alias: "ISG: SG Ready bei PV-Überschuss"
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.netz_einspeisung
+        above: 2000
+        for: "00:10:00"
+    actions:
+      - action: lock.unlock
+        target:
+          entity_id: lock.stiebel_isg_aio_schreibschutz
+      - action: switch.turn_on
+        target:
+          entity_id: switch.tecalor_isg_sg_ready_aktiv
+      - action: lock.lock
+        target:
+          entity_id: lock.stiebel_isg_aio_schreibschutz
+```
 
 ## Entfernen
 
@@ -327,6 +465,22 @@ basiert auf Config-Entry plus Modbus-Feldname bzw. WebUI-Value-ID.
 - Die Climate-Entities haben keine Preset-Modi; die Betriebsart steht im Select.
 - Nicht live getestet: Climate `set_hvac_mode`, der SG-Ready-Schalter, Lüfterstufen 0 und 2.
 - Das WebUI-Scraping hängt von der ISG-Firmware ab. Nur v12.2.2 wurde geprüft.
+
+## Fehlersuche
+
+| Symptom | Ursache / Lösung |
+|---|---|
+| Einrichtung: *Modbus connection failed* | Host und Port 502 prüfen und ob Modbus TCP im ISG aktiviert ist. |
+| Einrichtung: *Conflict with an existing Modbus connection* | Die HA-Integration `modbus` hält zu diesem Host bereits eine Verbindung mit anderen Einstellungen (z. B. ein `modbus:`-YAML-Hub). Entfernen oder angleichen. |
+| Einrichtung: *Controller model not supported* | Nur die LWZ-Familie (`LWZ`, `LWZ_x04_SOL`) wird unterstützt, keine WPM. |
+| Einrichtung: *WebUI not reachable* / *No ISG web version found* | `http://<isg>/` im Browser öffnen. WebUI-Host leer lassen = nur Modbus. |
+| Eintrag zeigt *Einrichtung wird wiederholt* | Das ISG war beim Start offline. Es wird automatisch erneut versucht. |
+| Viele Entities `unavailable` | Das ISG liefert für diese Register keinen Wert (siehe *Bekannte Einschränkungen*). |
+| Schreiben scheitert mit *Write protection active* | Zuerst `lock.stiebel_isg_aio_schreibschutz` entsperren. |
+| Reparatur-Hinweis *ISG web version not tested* | Firmware neuer als v12.2.2. WebUI-Schreiben bleibt gesperrt; Lesen und Modbus-Schreiben laufen weiter. Bitte Issue mit Diagnose öffnen. |
+
+Für ein Issue *Diagnose* (Geräteseite → ⋮) und ein Debug-Log (*Integrationsseite → ⋮ →
+Debug-Protokollierung aktivieren*) anhängen.
 
 ## Tests
 

@@ -123,7 +123,6 @@ class IsgWebUiNumber(IsgWebUiEntity, NumberEntity):
         self._param = p
         self._attr_translation_key = f"{p.object_id}_number"
         self._attr_native_unit_of_measurement = p.unit
-        self._attr_icon = p.icon
         # Echte Grenzen aus webui_params.py (aus valSettings der ISG ausgelesen)
         self._attr_native_min_value = p.vmin
         self._attr_native_max_value = p.vmax
