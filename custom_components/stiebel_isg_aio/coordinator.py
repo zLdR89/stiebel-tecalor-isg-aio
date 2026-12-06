@@ -66,9 +66,6 @@ class ModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         except (StiebelEltronModbusError, AttributeError, ValueError, KeyError):
             return None
 
-    def has_value(self, accessor: Callable[[LwzStiebelEltronAPI], Any]) -> bool:
-        return self.get_value(accessor) is not None
-
     async def write_component_value(
         self, component: str, field: str, value: int | float
     ) -> None:
@@ -171,11 +168,6 @@ class WebUiCoordinator(DataUpdateCoordinator[WebUiData]):
             resp = await session.get(f"http://{self.host}/?s={page}")
             resp.raise_for_status()
             return await resp.text(errors="ignore")
-
-    async def async_probe(self) -> str | None:
-        """Einmaliger GET (Config-Flow-Probe); liefert die ISG-Web-Version."""
-        html = await self._fetch_page(PAGES[0])
-        return extract_isg_web_version(html)
 
     async def _async_update_data(self) -> WebUiData:
         data = WebUiData()
