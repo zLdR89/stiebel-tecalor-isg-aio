@@ -6,7 +6,7 @@ Lauf:  pytest -q
 
 import pytest
 
-from custom_components.stiebel_isg_aio import coordinator_webui as scrape
+from custom_components.stiebel_isg_aio import coordinator as scrape
 from custom_components.stiebel_isg_aio import webui_params as params
 
 

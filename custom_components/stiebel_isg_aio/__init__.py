@@ -50,8 +50,9 @@ from .const import (
     SOURCE_WEBUI,
     UNIT_ID,
 )
-from .coordinator_modbus import SUPPORTED_MODELS, ModbusCoordinator
-from .coordinator_webui import (
+from .coordinator import (
+    SUPPORTED_MODELS,
+    ModbusCoordinator,
     WebUiCoordinator,
     WebUiWriteError,
     ha_float_to_webui,

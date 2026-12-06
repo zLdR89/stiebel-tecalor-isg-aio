@@ -15,7 +15,7 @@ from homeassistant.util import dt as dt_util
 from datetime import timedelta
 from pytest_homeassistant_custom_component.common import async_fire_time_changed
 
-from custom_components.stiebel_isg_aio import coordinator_webui as cw
+from custom_components.stiebel_isg_aio import coordinator as cw
 from custom_components.stiebel_isg_aio import webui_params as ip
 
 from .conftest import make_entry, setup_entry
@@ -136,7 +136,7 @@ async def test_webui_network_error_on_write_is_audited_error(hass, mock_modbus, 
     def boom(*a, **k):
         raise aiohttp.ClientConnectionError("x")
 
-    import custom_components.stiebel_isg_aio.coordinator_webui as mod
+    import custom_components.stiebel_isg_aio.coordinator as mod
     from unittest.mock import patch
 
     class S:
