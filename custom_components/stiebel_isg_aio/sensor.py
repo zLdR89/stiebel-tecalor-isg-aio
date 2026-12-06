@@ -189,7 +189,6 @@ class IsgWebUiSensor(IsgWebUiEntity, SensorEntity):
         super().__init__(runtime, p.vid, f"webui_{p.vid}")
         self._attr_translation_key = p.object_id
         self._attr_native_unit_of_measurement = p.unit
-        self._attr_icon = p.icon
         self._attr_entity_category = EntityCategory.DIAGNOSTIC
         self._attr_state_class = SensorStateClass.MEASUREMENT
 

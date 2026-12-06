@@ -1,0 +1,165 @@
+{
+  "entity": {
+    "lock": {
+      "schreibschutz": {
+        "default": "mdi:lock",
+        "state": {
+          "unlocked": "mdi:lock-open-alert"
+        }
+      }
+    },
+    "number": {
+      "integralanteil_heizen_number": {
+        "default": "mdi:sigma"
+      },
+      "hysterese_1_number": {
+        "default": "mdi:format-line-spacing"
+      },
+      "hysterese_2_number": {
+        "default": "mdi:format-line-spacing"
+      },
+      "hysterese_3_number": {
+        "default": "mdi:format-line-spacing"
+      },
+      "hysterese_4_number": {
+        "default": "mdi:format-line-spacing"
+      },
+      "hysterese_5_number": {
+        "default": "mdi:format-line-spacing"
+      },
+      "asymetrie_der_hysteresen_number": {
+        "default": "mdi:arrow-expand-vertical"
+      },
+      "verdichter_taktung_number": {
+        "default": "mdi:timer-cog-outline"
+      }
+    },
+    "select": {
+      "operating_mode": {
+        "default": "mdi:cog-transfer"
+      }
+    },
+    "sensor": {
+      "hk1_steigung": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "hk1_fusspunkt": {
+        "default": "mdi:chart-line"
+      },
+      "hk1_raumeinfluss": {
+        "default": "mdi:home-thermometer"
+      },
+      "hk1_anteil_vorlauf": {
+        "default": "mdi:percent"
+      },
+      "hk1_hktemp_soll_max": {
+        "default": "mdi:thermometer-high"
+      },
+      "hk1_hktemp_soll_min": {
+        "default": "mdi:thermometer-low"
+      },
+      "integralanteil_heizen": {
+        "default": "mdi:sigma"
+      },
+      "max_stufen_heizung": {
+        "default": "mdi:stairs"
+      },
+      "max_vorlauftemp_heizen": {
+        "default": "mdi:thermometer-high"
+      },
+      "sommerbetrieb": {
+        "default": "mdi:weather-sunny"
+      },
+      "hysterese_sommer_winter": {
+        "default": "mdi:sun-snowflake"
+      },
+      "daempfung_aussentemp": {
+        "default": "mdi:timer-sand"
+      },
+      "bivalenz_heizung": {
+        "default": "mdi:call-split"
+      },
+      "zeitsperre_ne_heizen": {
+        "default": "mdi:timer-lock"
+      },
+      "korrektur_at": {
+        "default": "mdi:thermometer-plus"
+      },
+      "maskierzeit_temp_messung": {
+        "default": "mdi:timer-outline"
+      },
+      "hysterese_1": {
+        "default": "mdi:format-line-spacing"
+      },
+      "hysterese_2": {
+        "default": "mdi:format-line-spacing"
+      },
+      "hysterese_3": {
+        "default": "mdi:format-line-spacing"
+      },
+      "hysterese_4": {
+        "default": "mdi:format-line-spacing"
+      },
+      "hysterese_5": {
+        "default": "mdi:format-line-spacing"
+      },
+      "asymetrie_der_hysteresen": {
+        "default": "mdi:arrow-expand-vertical"
+      },
+      "verdichter_taktung": {
+        "default": "mdi:timer-cog-outline"
+      },
+      "drehzahl_fortlueftung": {
+        "default": "mdi:fan"
+      },
+      "pumpenzyklen_min": {
+        "default": "mdi:sync-circle"
+      },
+      "pumpenzyklen_max": {
+        "default": "mdi:sync-circle"
+      },
+      "pumpenzyklen_at_min": {
+        "default": "mdi:sync-circle"
+      },
+      "pumpenzyklen_at_max": {
+        "default": "mdi:sync-circle"
+      },
+      "pumpendrehzahl_ww": {
+        "default": "mdi:pump"
+      },
+      "pumpendrehzahl_heizen": {
+        "default": "mdi:pump"
+      },
+      "nachlauf_mischerpumpe": {
+        "default": "mdi:pump"
+      },
+      "ww_hysterese": {
+        "default": "mdi:water-thermometer"
+      },
+      "ww_zeitsperre_ne": {
+        "default": "mdi:timer-lock"
+      },
+      "ww_temp_freigabe_ne": {
+        "default": "mdi:thermometer"
+      },
+      "ww_intervall_antilegionellen": {
+        "default": "mdi:bacteria-outline"
+      },
+      "ww_max_dauer_erzeugung": {
+        "default": "mdi:timer"
+      },
+      "ww_antilegionellentemperatur": {
+        "default": "mdi:bacteria"
+      },
+      "ww_ne_stufe": {
+        "default": "mdi:stairs"
+      },
+      "ww_max_vorlauftemp": {
+        "default": "mdi:thermometer-high"
+      },
+      "isg_web_version": {
+        "default": "mdi:information-outline"
+      }
+    }
+  }
+}
