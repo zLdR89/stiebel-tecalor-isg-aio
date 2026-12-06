@@ -39,6 +39,7 @@ from .const import (
     DEFAULT_PORT,
     DEFAULT_WEBUI_INTERVAL,
     DOMAIN,
+    ENTRY_TITLE,
     UNIT_ID,
     WEBUI_TIMEOUT,
 )
@@ -148,7 +149,7 @@ class IsgConfigFlow(ConfigFlow, domain=DOMAIN):
             if error := await _validate(self.hass, user_input):
                 errors["base"] = error
             else:
-                return self.async_create_entry(title="Tecalor ISG", data=user_input)
+                return self.async_create_entry(title=ENTRY_TITLE, data=user_input)
         return self.async_show_form(
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(user_schema(), user_input),
@@ -176,7 +177,7 @@ class IsgConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_discovery_confirm(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         if user_input is not None:
             return self.async_create_entry(
-                title="Tecalor ISG",
+                title=ENTRY_TITLE,
                 data={
                     CONF_HOST: self._discovered_host,
                     CONF_PORT: DEFAULT_PORT,

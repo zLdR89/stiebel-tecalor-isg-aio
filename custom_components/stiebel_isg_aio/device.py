@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from homeassistant.helpers.device_registry import DeviceInfo
 
-from .const import ATTR_MANUFACTURER, DOMAIN
+from .const import ATTR_MANUFACTURER, DEVICE_NAME, DOMAIN
 
 
 def build_device_info(
@@ -19,7 +19,7 @@ def build_device_info(
     return DeviceInfo(
         identifiers={(DOMAIN, entry_id)},
         manufacturer=ATTR_MANUFACTURER,
-        name="Tecalor ISG",
+        name=DEVICE_NAME,
         model=model,
         model_id=model_id,
         sw_version=sw_version,
