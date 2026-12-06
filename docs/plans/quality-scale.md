@@ -11,8 +11,8 @@ WebUI-Scraping bleibt (Custom-Integration, kein Core-Ziel). Release v0.2.0 nach 
 - [x] Config-Flow-Tests 100 %
 
 ## Silver
-- [ ] Coverage >95 % je Modul
-- [ ] `quality_scale.yaml` (exempt: Actions, Reauth, Trigger/Conditions)
+- [x] Coverage >95 % je Modul
+- [x] `quality_scale.yaml` (exempt: Actions, Reauth, Trigger/Conditions)
 
 ## Gold
 - [ ] `icons.json` statt `_attr_icon` (WebUI-Parameter übernehmen)
