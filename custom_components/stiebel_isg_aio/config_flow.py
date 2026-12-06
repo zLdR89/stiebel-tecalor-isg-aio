@@ -42,8 +42,7 @@ from .const import (
     UNIT_ID,
     WEBUI_TIMEOUT,
 )
-from .coordinator_modbus import SUPPORTED_MODELS
-from .coordinator_webui import extract_isg_web_version
+from .coordinator import SUPPORTED_MODELS, extract_isg_web_version
 from .webui_params import PAGES
 
 _LOGGER = logging.getLogger(__name__)

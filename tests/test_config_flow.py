@@ -224,3 +224,108 @@ async def test_diagnostics_redacts_hosts(hass, mock_modbus, mock_webui):
     assert diag["modbus"]["model"] == "LWZ"
     assert diag["webui"]["isg_web_version"] == "v12.2.2"
     assert diag["write_lock"]["unlocked"] is False
+
+
+# ---- Fehlerpfade + Recovery (config-flow-test-coverage) -------------------
+
+
+async def test_flow_link_conflict_then_recovers(hass, mock_modbus, mock_webui):
+    """HA-Modbus meldet Konflikt (HomeAssistantError) → Fehler; danach erfolgreicher Retry."""
+    from homeassistant.exceptions import HomeAssistantError
+
+    result = await _start(hass)
+    with patch("custom_components.stiebel_isg_aio.config_flow.get_controller_model", side_effect=HomeAssistantError()):
+        result = await hass.config_entries.flow.async_configure(result["flow_id"], dict(BASE))
+    assert result["type"] is FlowResultType.FORM and result["errors"] == {"base": "link_conflict"}
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], dict(BASE))
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+
+
+async def test_flow_unexpected_error_unknown(hass, mock_modbus):
+    result = await _start(hass)
+    with patch("custom_components.stiebel_isg_aio.config_flow.get_controller_model", side_effect=RuntimeError("boom")):
+        result = await hass.config_entries.flow.async_configure(result["flow_id"], dict(BASE))
+    assert result["errors"] == {"base": "unknown"}
+
+
+async def test_flow_webui_error_then_recovers(hass, mock_modbus, mock_webui):
+    mock_webui.fail_get = True
+    result = await _start(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {**BASE, "webui_host": WEBUI_HOST})
+    assert result["errors"] == {"base": "webui_cannot_connect"}
+    mock_webui.fail_get = False
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {**BASE, "webui_host": WEBUI_HOST})
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+
+
+async def test_dhcp_unreachable_aborts(hass, mock_modbus):
+    with patch("custom_components.stiebel_isg_aio.config_flow.get_controller_model", side_effect=StiebelEltronModbusError()):
+        result = await hass.config_entries.flow.async_init(
+            DOMAIN, context={"source": config_entries.SOURCE_DHCP}, data=_dhcp("192.0.2.50")
+        )
+    assert result["type"] is FlowResultType.ABORT and result["reason"] == "cannot_connect"
+
+
+async def test_dhcp_ignored_entry_aborts(hass, mock_modbus):
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    MockConfigEntry(domain=DOMAIN, unique_id=MAC, source=config_entries.SOURCE_IGNORE).add_to_hass(hass)
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_DHCP}, data=_dhcp("192.0.2.50")
+    )
+    assert result["type"] is FlowResultType.ABORT and result["reason"] == "already_configured"
+
+
+async def test_dhcp_ip_change_updates_webui_host_in_options(hass, mock_modbus, mock_webui):
+    entry = make_entry(webui=False)
+    entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(entry, unique_id=MAC, options={"webui_host": MODBUS_HOST})
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_DHCP}, data=_dhcp("192.0.2.99")
+    )
+    assert result["reason"] == "already_configured"
+    assert entry.data["host"] == "192.0.2.99"
+    assert entry.options["webui_host"] == "192.0.2.99"
+
+
+async def test_reconfigure_to_other_entries_host_aborts(hass, mock_modbus, mock_webui):
+    other = make_entry(webui=False)
+    other.add_to_hass(hass)
+    hass.config_entries.async_update_entry(other, data={**other.data, "host": "192.0.2.30"})
+    entry = await setup_entry(hass, make_entry(webui=False))
+    result = await entry.start_reconfigure_flow(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"host": "192.0.2.30", "port": 502, "webui_host": ""}
+    )
+    assert result["type"] is FlowResultType.ABORT and result["reason"] == "already_configured"
+
+
+async def test_reconfigure_updates_webui_host_in_options(hass, mock_modbus, mock_webui):
+    entry = make_entry(webui=False)
+    entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(entry, options={"webui_host": ""})
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    result = await entry.start_reconfigure_flow(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"host": MODBUS_HOST, "port": 502, "webui_host": WEBUI_HOST}
+    )
+    assert result["reason"] == "reconfigure_successful"
+    assert entry.options["webui_host"] == WEBUI_HOST
+
+
+async def test_options_flow_webui_error_then_recovers(hass, mock_modbus, mock_webui):
+    entry = await setup_entry(hass, make_entry(webui=False))
+    opts = {
+        "modbus_scan_interval": 30,
+        "webui_host": WEBUI_HOST,
+        "webui_scan_interval": 600,
+        "webui_write_autolock_minutes": 15,
+    }
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    mock_webui.fail_get = True
+    result = await hass.config_entries.options.async_configure(result["flow_id"], opts)
+    assert result["type"] is FlowResultType.FORM and result["errors"] == {"base": "webui_cannot_connect"}
+    mock_webui.fail_get = False
+    result = await hass.config_entries.options.async_configure(result["flow_id"], opts)
+    assert result["type"] is FlowResultType.CREATE_ENTRY

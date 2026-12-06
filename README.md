@@ -113,6 +113,15 @@ Every write attempt, successful **and** rejected, fires the event `stiebel_isg_a
 `entity`, `old`, `new`, `user`, `result` (`ok` / `rejected` / `error`), `source`
 (`modbus` / `webui`) and `reason`. You can use it for logging or notifications.
 
+## Removal
+
+1. *Settings → Devices & services → Stiebel Eltron / Tecalor ISG → ⋮ → Delete*. Entities, the
+   device and the lock state are removed; the recorder history stays until it is purged.
+2. Optional: remove the files via *Marketplace → ⋮ → Remove* (or delete
+   `<config>/custom_components/stiebel_isg_aio/` for a manual install) and restart Home Assistant.
+
+Removing the integration does not change any setting on the heat pump.
+
 ## Migrating from the old Modbus integration or an MQTT scraper
 
 There is **no automatic migration**. The following method keeps entity IDs **and history**. It has
@@ -278,6 +287,15 @@ ein Repairs-Eintrag. Die WebUI-Value-IDs können sich mit der ISG-Firmware ände
 Jeder Schreibversuch, erfolgreich **und** abgelehnt, feuert das Event `stiebel_isg_aio_write` mit
 `entity`, `old`, `new`, `user`, `result` (`ok` / `rejected` / `error`), `source`
 (`modbus` / `webui`) und `reason`. Nutzbar für Protokoll oder Benachrichtigungen.
+
+## Entfernen
+
+1. *Einstellungen → Geräte & Dienste → Stiebel Eltron / Tecalor ISG → ⋮ → Löschen*. Entities,
+   Gerät und Lock-Zustand werden entfernt; die Recorder-Historie bleibt bis zur Bereinigung.
+2. Optional: Dateien über *Marketplace → ⋮ → Entfernen* löschen (bzw. bei manueller Installation
+   `<config>/custom_components/stiebel_isg_aio/` löschen) und HA neu starten.
+
+Das Entfernen ändert keine Einstellung an der Wärmepumpe.
 
 ## Umstieg von der alten Modbus-Integration oder einem MQTT-Scraper
 

@@ -13,7 +13,7 @@ import urllib.request
 
 import pytest
 
-from custom_components.stiebel_isg_aio import coordinator_webui as cw
+from custom_components.stiebel_isg_aio import coordinator as cw
 from custom_components.stiebel_isg_aio import webui_params as params
 
 ISG_HOST = os.environ.get("ISG_HOST")

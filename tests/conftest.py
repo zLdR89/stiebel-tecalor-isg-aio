@@ -120,7 +120,7 @@ def isg() -> FakeIsg:
 def mock_webui(isg: FakeIsg) -> Generator[FakeIsg]:
     session = _Session(isg)
     with (
-        patch("custom_components.stiebel_isg_aio.coordinator_webui.async_get_clientsession", return_value=session),
+        patch("custom_components.stiebel_isg_aio.coordinator.async_get_clientsession", return_value=session),
         patch("custom_components.stiebel_isg_aio.config_flow.async_get_clientsession", return_value=session),
     ):
         yield isg

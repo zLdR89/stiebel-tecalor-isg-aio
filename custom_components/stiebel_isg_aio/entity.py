@@ -8,8 +8,7 @@ from typing import Any
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import IsgRuntime
-from .coordinator_modbus import ModbusCoordinator
-from .coordinator_webui import WebUiCoordinator
+from .coordinator import ModbusCoordinator, WebUiCoordinator
 
 
 class IsgModbusEntity(CoordinatorEntity[ModbusCoordinator]):
