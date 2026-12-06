@@ -5,6 +5,8 @@ from __future__ import annotations
 DOMAIN = "stiebel_isg_aio"
 
 ATTR_MANUFACTURER = "Tecalor / Stiebel Eltron"
+DEVICE_NAME = "ISG"  # markenneutral -> Entity-IDs z.B. sensor.isg_outside_temperature
+ENTRY_TITLE = "Stiebel Eltron / Tecalor ISG"
 
 CONF_MODBUS_PORT = "port"
 CONF_MODBUS_INTERVAL = "modbus_scan_interval"

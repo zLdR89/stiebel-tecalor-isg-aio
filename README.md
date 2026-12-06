@@ -83,6 +83,10 @@ can be changed via *⋮ → Reconfigure* without losing entities or history.
 If the ISG is discovered via DHCP (hostname `servicewelt*`), the entry is bound to its MAC
 address and a changed IP address is picked up automatically.
 
+The device is named **ISG** (brand-neutral), so entity IDs look like `sensor.isg_outside_temperature`.
+Installations from v0.2.0 or older keep their entity IDs; only the device name (and thus the
+displayed entity names) changes from "Tecalor ISG" to "ISG" unless you renamed the device.
+
 For bug reports: *device page → ⋮ → Download diagnostics* (host addresses are redacted).
 
 ## How data is updated
@@ -168,7 +172,7 @@ automation:
           entity_id: lock.stiebel_isg_aio_schreibschutz
       - action: switch.turn_on
         target:
-          entity_id: switch.tecalor_isg_sg_ready_active
+          entity_id: switch.isg_sg_ready_active
       - action: lock.lock
         target:
           entity_id: lock.stiebel_isg_aio_schreibschutz
@@ -334,6 +338,10 @@ WebUI-Host lassen sich über *⋮ → Neu konfigurieren* ändern, Entities und V
 Wird die ISG per DHCP erkannt (Hostname `servicewelt*`), wird der Eintrag an die MAC-Adresse
 gebunden und eine geänderte IP automatisch übernommen.
 
+Das Gerät heißt **ISG** (markenneutral), Entity-IDs also z. B. `sensor.isg_outside_temperature`.
+Installationen bis v0.2.0 behalten ihre Entity-IDs; nur der Gerätename (und damit die angezeigten
+Entity-Namen) wechselt von „Tecalor ISG“ zu „ISG“, sofern das Gerät nicht umbenannt wurde.
+
 Für Fehlerberichte: *Geräteseite → ⋮ → Diagnose herunterladen* (Host-Adressen sind geschwärzt).
 
 ## Datenaktualisierung
@@ -420,7 +428,7 @@ automation:
           entity_id: lock.stiebel_isg_aio_schreibschutz
       - action: switch.turn_on
         target:
-          entity_id: switch.tecalor_isg_sg_ready_aktiv
+          entity_id: switch.isg_sg_ready_aktiv
       - action: lock.lock
         target:
           entity_id: lock.stiebel_isg_aio_schreibschutz

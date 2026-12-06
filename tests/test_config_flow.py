@@ -329,3 +329,14 @@ async def test_options_flow_webui_error_then_recovers(hass, mock_modbus, mock_we
     mock_webui.fail_get = False
     result = await hass.config_entries.options.async_configure(result["flow_id"], opts)
     assert result["type"] is FlowResultType.CREATE_ENTRY
+
+
+async def test_names_are_brand_neutral(hass, mock_modbus, mock_webui):
+    """Gerät heißt 'ISG' (Entity-IDs isg_*), Eintrag trägt beide Marken."""
+    result = await _start(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], dict(BASE))
+    entry = result["result"]
+    assert entry.title == "Stiebel Eltron / Tecalor ISG"
+    await hass.async_block_till_done()
+    device = dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)[0]
+    assert device.name == "ISG"

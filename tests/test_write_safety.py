@@ -16,8 +16,6 @@ from custom_components.stiebel_isg_aio.webui_params import PARAMS_BY_OBJECT_ID
 
 from .conftest import make_entry, setup_entry, setup_entry_with_writes
 
-LOCK = "lock.tecalor_isg_schreibschutz"
-
 
 def _eid(hass, entry, suffix):
     for e in er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id):

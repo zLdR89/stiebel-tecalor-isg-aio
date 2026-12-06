@@ -163,7 +163,7 @@ def make_entry(
 ) -> MockConfigEntry:
     return MockConfigEntry(
         domain=DOMAIN,
-        title="Tecalor ISG",
+        title="Stiebel Eltron / Tecalor ISG",
         data={
             CONF_HOST: MODBUS_HOST,
             CONF_PORT: 502,
