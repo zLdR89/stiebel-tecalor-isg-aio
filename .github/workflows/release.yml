@@ -1,6 +1,6 @@
 name: Release
 
-# Tags kommen per Gitea-Push-Mirror auf GitHub an; HACS braucht ein GitHub-Release.
+# HACS braucht ein GitHub-Release; wird beim Tag-Push erzeugt.
 on:
   push:
     tags: ["v*"]
